@@ -13,10 +13,10 @@ export default function MapSection() {
   }
 
   return (
-    <section className="bg-[#071d14] px-4 py-20 text-white sm:px-6 lg:px-10">
+    <section className="bg-[#10151e] px-4 py-20 text-white sm:px-6 lg:px-10">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-amber-200">
+          <p className="text-sm font-black tracking-[0.22em] text-sky-200">
             Ubicación
           </p>
           <h2 className="mt-4 text-balance text-4xl font-black leading-tight sm:text-5xl">
@@ -27,13 +27,12 @@ export default function MapSection() {
           </p>
           <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/10 p-6">
             <p className="font-black">{business.location}</p>
-            <p className="mt-2 text-white/70">{contact.phoneDisplay}</p>
-            <p className="text-white/70">{contact.email}</p>
+            <a className="mt-2 block break-all text-white/80 underline" href={`mailto:${contact.email}`}>{contact.email}</a>
             <a
               href={business.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex rounded-full bg-amber-300 px-5 py-3 font-black text-[#071d14] transition hover:bg-amber-200"
+              className="mt-5 inline-flex rounded-full bg-sky-300 px-5 py-3 font-black text-[#10151e] transition hover:bg-sky-200"
             >
               Abrir Google Maps
             </a>
@@ -54,7 +53,7 @@ export default function MapSection() {
             />
           ) : (
             <div className="flex min-h-[440px] flex-col items-center justify-center gap-5 p-8 text-center">
-              <div className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-amber-200">
+              <div className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-black tracking-[0.18em] text-sky-200">
                 Fortuna, Bagaces
               </div>
               <h3 className="max-w-md text-balance text-3xl font-black leading-tight">
@@ -67,7 +66,7 @@ export default function MapSection() {
                 <button
                   type="button"
                   onClick={handleLoadMap}
-                  className="rounded-full bg-amber-300 px-6 py-3 font-black text-[#071d14] transition hover:bg-amber-200"
+                  className="rounded-full bg-sky-300 px-6 py-3 font-black text-[#10151e] transition hover:bg-sky-200"
                 >
                   Ver mapa interactivo
                 </button>

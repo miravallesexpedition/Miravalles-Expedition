@@ -7,7 +7,7 @@ import { socialLinks, tourImages } from '@/lib/siteConfig'
 const socialMetrics = [
   { label: 'Historias reales', value: 'Salidas' },
   { label: 'Naturaleza local', value: 'Aves' },
-  { label: 'Contacto directo', value: 'WhatsApp' }
+  { label: 'Contacto directo', value: 'Correo' }
 ]
 
 export default function SocialSection() {
@@ -16,10 +16,10 @@ export default function SocialSection() {
   }
 
   return (
-    <section id="redes" className="bg-white px-4 py-20 text-[#11130f] sm:px-6 lg:px-10">
+    <section id="redes" className="bg-white px-4 py-20 text-[#121824] sm:px-6 lg:px-10">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-green-800">
+          <p className="text-sm font-black tracking-[0.22em] text-slate-800">
             Redes sociales
           </p>
           <h2 className="mt-4 text-balance text-4xl font-black leading-tight sm:text-5xl">
@@ -30,9 +30,9 @@ export default function SocialSection() {
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {socialMetrics.map((metric) => (
-              <div key={metric.label} className="border-l-4 border-amber-400 bg-[#f8f4ea] px-4 py-3">
-                <p className="text-xl font-black text-green-900">{metric.value}</p>
-                <p className="text-xs font-black uppercase tracking-[0.14em] text-gray-500">{metric.label}</p>
+              <div key={metric.label} className="border-l-4 border-sky-400 bg-[#f5f8fc] px-4 py-3">
+                <p className="text-xl font-black text-slate-900">{metric.value}</p>
+                <p className="text-xs font-black tracking-[0.14em] text-gray-500">{metric.label}</p>
               </div>
             ))}
           </div>
@@ -46,23 +46,23 @@ export default function SocialSection() {
               target="_blank"
               rel="noreferrer"
               onClick={() => handleClick(social)}
-              className="group overflow-hidden rounded-[1.25rem] border border-black/10 bg-[#071d14] shadow-sm transition hover:-translate-y-1 hover:shadow-2xl"
+              className="group overflow-hidden rounded-[1.25rem] border border-black/10 bg-[#10151e] shadow-sm transition hover:-translate-y-1 hover:shadow-2xl"
             >
               <div className={`h-2 bg-gradient-to-r ${social.accent}`} />
               <div className="p-6 text-white">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-black uppercase tracking-[0.18em] text-white/50">
+                    <p className="text-xs font-black tracking-[0.18em] text-white/50">
                       {social.label}
                     </p>
                     <h3 className="mt-2 text-2xl font-black">{social.handle}</h3>
                   </div>
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-sm font-black text-[#071d14]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-sm font-black text-[#10151e]">
                     {getSocialMark(social.id)}
                   </span>
                 </div>
                 <p className="mt-5 min-h-[56px] text-sm leading-7 text-white/70">{social.summary}</p>
-                <span className="mt-5 inline-flex font-black text-amber-200 transition group-hover:translate-x-1">
+                <span className="mt-5 inline-flex font-black text-sky-200 transition group-hover:translate-x-1">
                   Abrir perfil
                 </span>
               </div>
@@ -95,8 +95,7 @@ function getSocialMark(id) {
   const marks = {
     instagram: 'IG',
     facebook: 'FB',
-    tiktok: 'TT',
-    whatsapp: 'WA'
+    tiktok: 'TT'
   }
 
   return marks[id] || 'ME'

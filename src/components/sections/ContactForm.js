@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { contact } from '@/lib/siteConfig'
 
 export default function ContactForm({ onSubmit, onClose }) {
   const [formData, setFormData] = useState({
@@ -35,7 +34,7 @@ export default function ContactForm({ onSubmit, onClose }) {
             <div>
               <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200">Consulta rápida</p>
               <h3 id="contact-dialog-title" className="mt-2 text-2xl font-black">Planificá tu aventura en Miravalles</h3>
-              <p className="mt-2 text-sm text-white/70">Respondemos por WhatsApp o correo.</p>
+              <p className="mt-2 text-sm text-white/70">Se abre tu aplicación de correo para enviar la consulta.</p>
             </div>
             <button onClick={onClose} className="rounded-full bg-white/10 px-4 py-2 font-black hover:bg-white/20" aria-label="Cerrar">
               Cerrar
@@ -76,7 +75,7 @@ export default function ContactForm({ onSubmit, onClose }) {
               onChange={handleChange}
               required
               className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3"
-              placeholder={contact.phoneDisplay}
+              placeholder="8888 0000"
             />
           </Field>
 

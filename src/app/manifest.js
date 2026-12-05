@@ -2,12 +2,12 @@ export default function manifest() {
   return {
     name: 'Miravalles Expedition',
     short_name: 'Miravalles',
-    description: 'Tours de aventura, cataratas escondidas, aguas termales y experiencias locales cerca del Volcán Miravalles en Guanacaste, Costa Rica.',
+    description: 'Escapadas con hospedaje en Pochotes Lodge y actividades en Fortuna de Bagaces.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
-    background_color: '#061b13',
-    theme_color: '#061b13',
+    background_color: '#10151e',
+    theme_color: '#10151e',
     icons: [
       {
         src: '/icon-48.png',

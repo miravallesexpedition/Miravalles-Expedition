@@ -2,13 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+body.font-sans { font-family: 'Manrope', system-ui, -apple-system, sans-serif; }
+.editorial-accent {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
 :root {
-  --jungle: #062016;
-  --jungle-soft: #0e3425;
-  --sand: #efe4d1;
-  --bone: #f8f4ea;
-  --water: #0b5d6b;
-  --ink: #11130f;
+  --jungle: #10151e;
+  --jungle-soft: #1a2736;
+  --sand: #dce8f3;
+  --bone: #f5f8fc;
+  --water: #0f5778;
+  --ink: #121824;
 }
 
 html {
@@ -28,8 +52,8 @@ body {
   z-index: 100;
   transform: translateY(-150%);
   border-radius: 999px;
-  background: #f8d46a;
-  color: #071d14;
+  background: #b7e4fa;
+  color: #10151e;
   font-weight: 900;
   padding: 0.75rem 1rem;
   transition: transform 160ms ease;
@@ -37,13 +61,13 @@ body {
 
 .skip-link:focus {
   transform: translateY(0);
-  outline: 3px solid rgba(6, 32, 22, 0.35);
+  outline: 3px solid rgba(16, 21, 30, 0.35);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #d5a84d;
-  color: #071d14;
+  background: #bee4f9;
+  color: #10151e;
 }
 
 .section-shell {
@@ -71,8 +95,8 @@ body {
 .cinematic-panel {
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-    rgba(6, 32, 22, 0.72);
-  border: 1px solid rgba(239, 228, 209, 0.18);
+    rgba(16, 21, 30, 0.72);
+  border: 1px solid rgba(220, 232, 243, 0.18);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(18px);
 }
@@ -118,4 +142,63 @@ body {
   .reveal-soft {
     animation: none;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .escape-card {
+    transition: box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .escape-card:is(:hover, :focus-within) {
+    border-color: #397b9c;
+    box-shadow: 0 12px 30px rgba(18, 40, 70, 0.10);
+  }
+
+  .escape-card-enter {
+    animation: escape-card-enter 620ms cubic-bezier(0.2, 0.65, 0.24, 1) both;
+  }
+
+  .escape-card-enter:nth-child(2) {
+    animation-delay: 110ms;
+  }
+}
+
+@keyframes escape-card-enter {
+  from { opacity: 0.45; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.miravalles-contours { opacity: 0.23; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .miravalles-landscape {
+    transform: translateY(var(--hero-travel, 0px)) scale(1.05);
+  }
+
+  .miravalles-scene {
+    animation: miravalles-scene-in 650ms ease-out both;
+  }
+
+  .miravalles-title {
+    transform: translateY(calc(var(--hero-travel, 0px) * 0.13));
+  }
+
+  .miravalles-title em {
+    animation: miravalles-title-drift 1500ms 120ms cubic-bezier(0.2, 0.65, 0.24, 1) both;
+  }
+
+  .miravalles-contours {
+    transform: translate3d(0, calc(var(--hero-travel, 0px) * -0.42), 0);
+    animation: miravalles-scene-in 950ms ease-out both;
+  }
+}
+
+@keyframes miravalles-title-drift {
+  from { transform: translate3d(0, 22px, 0); opacity: 0.18; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes miravalles-scene-in {
+  from { filter: brightness(0.66); }
+  to { filter: brightness(1); }
 }

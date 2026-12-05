@@ -8,13 +8,13 @@ export const business = {
   positioning:
     'Experiencias locales de caminata, cataratas, aves y naturaleza en la zona del Volcán Miravalles.',
   noTransportNotice:
-    'No ofrecemos transporte. El punto de encuentro y la hora exacta se coordinan por WhatsApp después de solicitar la reserva.'
+    'No ofrecemos transporte. El punto de encuentro y la hora exacta se coordinan por correo después de solicitar la reserva.'
 }
 
 export const contact = {
-  phoneDisplay: '+506 7006 3382',
-  whatsappNumber: '50670063382',
-  email: 'reservas.miravallesexpedition@gmail.com'
+  phoneDisplay: '+506 7127-6600',
+  whatsappNumber: '50671276600',
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'reservas.miravallesexpedition@gmail.com'
 }
 
 export const socialLinks = [
@@ -41,14 +41,6 @@ export const socialLinks = [
     url: process.env.NEXT_PUBLIC_TIKTOK_URL || 'https://www.tiktok.com/@miravalles.expedi',
     accent: 'from-[#00f2ea] via-[#111111] to-[#ff0050]',
     summary: 'Videos cortos de aventura, senderos y vida silvestre.'
-  },
-  {
-    id: 'whatsapp',
-    label: 'WhatsApp',
-    handle: contact.phoneDisplay,
-    url: `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent('Hola, vi las redes de Miravalles Expedition y quiero consultar disponibilidad.')}`,
-    accent: 'from-[#25d366] to-[#128c4a]',
-    summary: 'Reservas, dudas rápidas y coordinación directa.'
   }
 ]
 
@@ -98,7 +90,7 @@ export const commonIncludes = [
   'Acompañamiento durante todo el recorrido',
   'Binoculares cuando aplica',
   'Fotografías personales opcionales',
-  'Coordinación previa por WhatsApp'
+  'Coordinación previa por correo'
 ]
 
 export const commonNotIncluded = [
@@ -266,7 +258,7 @@ export const pricingGuidelines = [
   {
     label: 'Aguas termales',
     value: '$15',
-    detail: 'Plan relajado en Termales El Guayacán; detalles finales se confirman por WhatsApp.'
+    detail: 'Plan relajado en Termales El Guayacán; detalles finales se confirman por correo.'
   },
   {
     label: 'Cráter extremo',
@@ -276,7 +268,7 @@ export const pricingGuidelines = [
   {
     label: 'Grupos grandes',
     value: 'Consultar',
-    detail: 'Se revisa por WhatsApp según cantidad de personas, ruta, guías y seguridad.'
+    detail: 'Se revisa por correo según cantidad de personas, ruta, guías y seguridad.'
   },
   {
     label: 'Aves especializado',
@@ -286,7 +278,7 @@ export const pricingGuidelines = [
   {
     label: 'Temporada baja',
     value: 'Consultar',
-    detail: 'Promociones y grupos grandes se coordinan por WhatsApp.'
+    detail: 'Promociones y grupos grandes se coordinan por correo.'
   }
 ]
 
@@ -328,7 +320,7 @@ export const tours = [
       'Tiempo para nadar, descansar y conectar con el paisaje en Morpho Blanca y Cabro Muco cuando el clima lo permite.'
     ],
     itinerary: [
-      { title: 'Encuentro local', text: 'Coordinamos el punto exacto por WhatsApp antes del tour.' },
+      { title: 'Encuentro local', text: 'Coordinamos el punto exacto por correo antes del tour.' },
       { title: 'Sendero de bosque', text: 'Caminata progresiva con paradas para orientación, agua, fotografía y observación de vida silvestre.' },
       { title: 'Tres cataratas', text: 'Visita a Piedras Rojas, Morpho Blanca y Cabro Muco con tiempo para observar, nadar y disfrutar.' },
       { title: 'Regreso seguro', text: 'Vuelta al punto de inicio al ritmo del grupo.' }
@@ -385,7 +377,7 @@ export const tours = [
     description:
       'Plan de descanso en Termales El Guayacán para relajarse en aguas termales naturales, jardines, piscinas, barro volcánico, mirador y entorno geotérmico cerca del Volcán Miravalles.',
     overview:
-      'Termales El Guayacán es una opción tranquila para bajar el ritmo, descansar y disfrutar aguas termales naturales en Fortuna de Bagaces. Es ideal para viajeros que quieren relajarse entre jardines, piscinas, áreas de descanso, baño de barro volcánico y vistas hacia el entorno del Volcán Miravalles. La experiencia se coordina por WhatsApp para confirmar horario, disponibilidad, punto de encuentro y servicios activos del día.',
+      'Termales El Guayacán es una opción tranquila para bajar el ritmo, descansar y disfrutar aguas termales naturales en Fortuna de Bagaces. Es ideal para viajeros que quieren relajarse entre jardines, piscinas, áreas de descanso, baño de barro volcánico y vistas hacia el entorno del Volcán Miravalles. La experiencia se coordina por correo para confirmar horario, disponibilidad, punto de encuentro y servicios activos del día.',
     whatToExpect: [
       'Relajación en piscinas de aguas termales naturales alimentadas por la actividad volcánica de Miravalles.',
       'Uso de servicios sanitarios, duchas y vestidores según disponibilidad del lugar.',
@@ -394,7 +386,7 @@ export const tours = [
       'Mirador con vista al entorno del Volcán Miravalles y espacios tranquilos para descansar sin prisa.'
     ],
     itinerary: [
-      { title: 'Coordinación', text: 'Confirmamos hora, punto y recomendaciones por WhatsApp.' },
+      { title: 'Coordinación', text: 'Confirmamos hora, punto y recomendaciones por correo.' },
       { title: 'Llegada a El Guayacán', text: 'Ingreso al área termal y orientación básica del lugar.' },
       { title: 'Piscinas termales', text: 'Tiempo libre para relajarse en las piscinas naturales y descansar en las zonas verdes.' },
       { title: 'Barro y geotermia', text: 'Visita al área de barro volcánico y puntos de actividad geotérmica cuando estén disponibles.' },
@@ -402,7 +394,7 @@ export const tours = [
     ],
     highlights: ['Aguas termales naturales', 'Baño de barro volcánico', 'Mirador', 'Actividad geotérmica'],
     includes: [
-      'Coordinación previa por WhatsApp',
+      'Coordinación previa por correo',
       'Acceso a piscinas de aguas termales naturales según reserva confirmada',
       'Servicios sanitarios, duchas y vestidores según disponibilidad del lugar',
       'Baño de barro volcánico cuando esté habilitado',
@@ -454,11 +446,11 @@ export const tours = [
     faqs: [
       {
         question: '¿Dónde queda Termales El Guayacán?',
-        answer: 'Se ubica en la zona de Fortuna de Bagaces, Guanacaste. Coordinamos la orientación y detalles por WhatsApp antes de la visita.'
+        answer: 'Se ubica en la zona de Fortuna de Bagaces, Guanacaste. Coordinamos la orientación y detalles por correo antes de la visita.'
       },
       {
         question: '¿Qué servicios tiene el lugar?',
-        answer: 'El lugar cuenta con piscinas termales, áreas verdes, ranchos, servicios sanitarios, duchas y vestidores. Confirmamos por WhatsApp qué servicios están habilitados el día de la visita.'
+        answer: 'El lugar cuenta con piscinas termales, áreas verdes, ranchos, servicios sanitarios, duchas y vestidores. Confirmamos por correo qué servicios están habilitados el día de la visita.'
       },
       {
         question: '¿Hay baño de barro volcánico y actividad geotérmica?',
@@ -517,7 +509,7 @@ export const tours = [
       'Fruta fresca',
       'Agua',
       'Guía de carga o apoyo logístico para llevar el mínimo peso posible',
-      'Coordinación previa por WhatsApp',
+      'Coordinación previa por correo',
       'Evaluación de clima, ruta y condición del grupo'
     ],
     notIncluded: commonNotIncluded,
@@ -548,7 +540,7 @@ export const tours = [
       },
       {
         question: '¿Cuándo se realiza?',
-        answer: 'Solo se realiza una vez por semana y la fecha exacta se confirma por WhatsApp según clima, disponibilidad y nivel del grupo.'
+        answer: 'Solo se realiza una vez por semana y la fecha exacta se confirma por correo según clima, disponibilidad y nivel del grupo.'
       }
     ],
     pricing: {
@@ -612,7 +604,7 @@ export const tours = [
       },
       {
         question: '¿Se puede buscar una especie específica?',
-        answer: 'Sí. El tour se puede diseñar según aves de bosque, humedales, playas, Palo Verde, flora, mariposas u objetivos específicos. En ese caso se confirma ruta, precio y logística por WhatsApp.'
+        answer: 'Sí. El tour se puede diseñar según aves de bosque, humedales, playas, Palo Verde, flora, mariposas u objetivos específicos. En ese caso se confirma ruta, precio y logística por correo.'
       },
       {
         question: '¿Necesito cámara profesional?',
@@ -629,11 +621,12 @@ export const tours = [
 
 export const packages = [
   {
-    name: 'Caminata + Aguas Termales',
-    price: 'Desde $60 p.p.',
-    detail:
-      'Piedras Rojas + Morpho Blanca + Cabro Muco por la mañana y cierre relajado en Termales El Guayacán. Ideal para parejas y grupos pequeños.',
-    bestFor: 'Aventura completa'
+    name: 'Cabaña, catarata y puente colgante',
+    availability: 'Consultar fechas y tarifas',
+    detail: 'Combiná una noche en Pochotes Lodge con una caminata de unos 3 km en Cuilpilapán, con puente colgante y visita a una catarata.',
+    bestFor: 'Naturaleza y aventura',
+    inquiryCode: 'CATARATA',
+    note: 'Hospedaje y actividad se reservan y pagan por separado. Sujeto a cupo y condiciones del operador. No incluye transporte.'
   },
   {
     name: 'Aves y Naturaleza',
@@ -698,7 +691,7 @@ export const siteFaqs = [
   {
     question: '¿Dónde queda Miravalles Expedition?',
     answer:
-      'Estamos en Fortuna, Guanacaste, Costa Rica, cerca del Volcán Miravalles. El punto exacto de encuentro se confirma por WhatsApp al reservar.'
+      'Estamos en Fortuna, Guanacaste, Costa Rica, cerca del Volcán Miravalles. El punto exacto de encuentro se confirma por correo al reservar.'
   },
   {
     question: '¿Ofrecen transporte?',
@@ -733,7 +726,7 @@ export const siteFaqs = [
   {
     question: '¿Cómo confirmo mi reserva?',
     answer:
-      'Elegís el tour y la fecha, enviás la solicitud y te confirmamos por WhatsApp o correo. El número oficial es +506 7006 3382.'
+      'Elegís el tour y la fecha, enviás la solicitud y te confirmamos por correo.'
   }
 ]
 
@@ -770,8 +763,13 @@ export function getTourById(id) {
   return tours.find((tour) => String(tour.id) === String(normalizedId)) || null
 }
 
-export function buildWhatsAppUrl(message) {
-  return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`
+export function buildContactUrl(message) {
+  return buildMailtoUrl('Consulta a Miravalles Expedition', message)
+}
+
+export function buildWhatsAppUrl(message = '') {
+  const url = `https://wa.me/${contact.whatsappNumber}`
+  return message ? `${url}?text=${encodeURIComponent(message)}` : url
 }
 
 export function buildMailtoUrl(subject, body) {

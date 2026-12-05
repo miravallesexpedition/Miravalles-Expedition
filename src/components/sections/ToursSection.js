@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { track } from '@vercel/analytics'
-import { buildWhatsAppUrl } from '@/lib/siteConfig'
+import { buildContactUrl } from '@/lib/siteConfig'
 
 export default function ToursSection({ tours, onSelectTour, filters, onFilterChange }) {
   const filteredTours = useMemo(() => {
@@ -20,26 +20,26 @@ export default function ToursSection({ tours, onSelectTour, filters, onFilterCha
     onSelectTour(tour)
   }
 
-  const handleWhatsApp = (tour) => {
-    track('whatsapp_tour_click', { tour: tour.name })
+  const handleEmail = (tour) => {
+    track('email_tour_click', { tour: tour.name })
     const message = [
       `Hola, quiero reservar o consultar el tour ${tour.name}.`,
       `Precio base: ${getTourPriceLabel(tour)}`,
       `Duración: ${tour.duration || 'Consultar'}`,
       'No necesito transporte incluido.'
     ].join('\n')
-    window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer')
+    window.location.href = buildContactUrl(message)
   }
 
   return (
-    <section className="bg-[#f8f4ea] px-4 py-20 sm:px-6 lg:px-10">
+    <section className="bg-[#f5f8fc] px-4 py-20 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 grid gap-6 lg:grid-cols-[1fr_420px] lg:items-end">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.22em] text-green-800">
+            <p className="text-sm font-black tracking-[0.22em] text-slate-800">
               Aventuras principales
             </p>
-            <h2 className="mt-4 text-balance text-4xl font-black leading-tight text-[#11130f] sm:text-5xl">
+            <h2 className="mt-4 text-balance text-4xl font-black leading-tight text-[#121824] sm:text-5xl">
               Tours diseñados como expediciones, no como excursiones genéricas.
             </h2>
           </div>
@@ -51,7 +51,7 @@ export default function ToursSection({ tours, onSelectTour, filters, onFilterCha
         <div className="mb-8 rounded-[1.5rem] border border-black/5 bg-white/80 p-4 shadow-sm backdrop-blur">
           <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
             <div>
-              <label className="mb-2 block text-xs font-black uppercase tracking-[0.16em] text-gray-600">Dificultad</label>
+              <label className="mb-2 block text-xs font-black tracking-[0.16em] text-gray-600">Dificultad</label>
               <select
                 value={filters.level || ''}
                 onChange={(event) => onFilterChange('level', event.target.value)}
@@ -67,19 +67,19 @@ export default function ToursSection({ tours, onSelectTour, filters, onFilterCha
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-black uppercase tracking-[0.16em] text-gray-600">Precio máximo</label>
+              <label className="mb-2 block text-xs font-black tracking-[0.16em] text-gray-600">Precio máximo</label>
               <input
                 type="range"
                 min="0"
                 max="200"
                 value={filters.maxPrice || 200}
                 onChange={(event) => onFilterChange('maxPrice', event.target.value)}
-                className="w-full accent-green-800"
+                className="w-full accent-slate-800"
               />
               <p className="mt-1 text-sm font-semibold text-gray-600">Hasta ${filters.maxPrice || 200}</p>
             </div>
 
-            <p className="rounded-full bg-[#071d14] px-5 py-3 text-center text-sm font-black text-white">
+            <p className="rounded-full bg-[#10151e] px-5 py-3 text-center text-sm font-black text-white">
               {filteredTours.length} tours
             </p>
           </div>
@@ -99,11 +99,11 @@ export default function ToursSection({ tours, onSelectTour, filters, onFilterCha
                   style={{ objectPosition: tour.coverPosition || 'center center' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                <div className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#071d14]">
+                <div className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-xs font-black tracking-[0.16em] text-[#10151e]">
                   {tour.level || 'Consultar'}
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-200">{tour.location}</p>
+                  <p className="text-xs font-black tracking-[0.18em] text-sky-200">{tour.location}</p>
                   <h3 className="mt-2 text-2xl font-black leading-tight">{tour.name}</h3>
                   {tour.cardSubtitle && (
                     <p className="mt-2 text-sm font-bold leading-snug text-white/80">{tour.cardSubtitle}</p>
@@ -123,7 +123,7 @@ export default function ToursSection({ tours, onSelectTour, filters, onFilterCha
                 {Array.isArray(tour.highlights) && (
                   <div className="mt-5 flex flex-wrap gap-2">
                     {tour.highlights.slice(0, 4).map((highlight) => (
-                      <span key={highlight} className="rounded-full bg-amber-50 px-3 py-1 text-xs font-black text-amber-800">
+                      <span key={highlight} className="rounded-full bg-sky-50 px-3 py-1 text-xs font-black text-sky-800">
                         {highlight}
                       </span>
                     ))}
@@ -133,21 +133,21 @@ export default function ToursSection({ tours, onSelectTour, filters, onFilterCha
                 <div className="mt-6 grid gap-2">
                   <Link
                     href={`/tours/${tour.id}`}
-                    className="rounded-full border border-[#071d14] px-5 py-3 text-center font-black text-[#071d14] transition hover:bg-[#071d14] hover:text-white"
+                    className="rounded-full border border-[#10151e] px-5 py-3 text-center font-black text-[#10151e] transition hover:bg-[#10151e] hover:text-white"
                   >
                     Ver detalles
                   </Link>
                   <button
                     onClick={() => handleSelect(tour)}
-                    className="rounded-full bg-[#071d14] px-5 py-3 font-black text-white transition hover:bg-green-900"
+                    className="rounded-full bg-[#10151e] px-5 py-3 font-black text-white transition hover:bg-slate-900"
                   >
                     Reservar
                   </button>
                   <button
-                    onClick={() => handleWhatsApp(tour)}
-                    className="rounded-full px-5 py-3 font-black text-green-800 transition hover:bg-green-50"
+                    onClick={() => handleEmail(tour)}
+                    className="rounded-full px-5 py-3 font-black text-slate-800 transition hover:bg-slate-50"
                   >
-                    Consultar por WhatsApp
+                    Consultar por correo
                   </button>
                 </div>
               </div>
@@ -161,9 +161,9 @@ export default function ToursSection({ tours, onSelectTour, filters, onFilterCha
 
 function InfoPill({ label, value }) {
   return (
-    <div className="rounded-2xl bg-[#f4efe3] p-3">
-      <p className="text-[10px] font-black uppercase tracking-[0.16em] text-gray-500">{label}</p>
-      <p className="mt-1 text-sm font-black text-[#071d14]">{value}</p>
+    <div className="rounded-2xl bg-[#e9eff6] p-3">
+      <p className="text-[10px] font-black tracking-[0.16em] text-gray-500">{label}</p>
+      <p className="mt-1 text-sm font-black text-[#10151e]">{value}</p>
     </div>
   )
 }

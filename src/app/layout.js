@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import StructuredData from '@/components/StructuredData'
-import { business, seoKeywords, tourImages } from '@/lib/siteConfig'
+import { business, tourImages } from '@/lib/siteConfig'
 import './globals.css'
 
 export const metadata = {
@@ -12,16 +12,16 @@ export const metadata = {
   referrer: 'origin-when-cross-origin',
   manifest: '/manifest.webmanifest',
   title: {
-    default: 'Miravalles Expedition | Tours de aventura premium en Guanacaste',
+    default: 'Miravalles Expedition | Escapadas en Fortuna de Bagaces',
     template: '%s | Miravalles Expedition'
   },
   description:
-    'Tours de aventura premium en Guanacaste cerca del Volcán Miravalles: Catarata Piedras Rojas, Morpho Blanca, Cabro Muco, expedición extrema al volcán, Termales El Guayacán, aves y guías locales auténticos.',
-  keywords: seoKeywords,
+    'Escapadas con hospedaje en Pochotes Lodge y actividades cerca del volcán Miravalles. Consultá fechas para una caminata con catarata.',
+  keywords: ['Miravalles', 'Pochotes Lodge', 'Fortuna de Bagaces', 'escapadas en Guanacaste'],
   openGraph: {
     title: 'Miravalles Expedition',
     description:
-      'Cataratas escondidas, senderos volcánicos, observación de aves y tours locales cerca del Volcán Miravalles en Guanacaste, Costa Rica.',
+      'Hospedaje en Pochotes Lodge y actividades cerca de Miravalles, en Fortuna de Bagaces.',
     url: 'https://miravallesexpedition.com',
     siteName: business.name,
     locale: 'es_CR',
@@ -59,7 +59,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Miravalles Expedition',
     description:
-      'Cataratas escondidas, senderos volcánicos, observación de aves y experiencias locales en Guanacaste, Costa Rica.',
+      'Escapadas con hospedaje y actividades en Fortuna de Bagaces, Guanacaste.',
     images: [tourImages.hero]
   },
   icons: {

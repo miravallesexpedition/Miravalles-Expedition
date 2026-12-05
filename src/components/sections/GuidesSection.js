@@ -18,13 +18,13 @@ const values = [
 
 export default function GuidesSection() {
   return (
-    <section id="guides" className="bg-[#f8f4ea] px-4 py-20 sm:px-6 lg:px-10">
+    <section id="guides" className="bg-[#f5f8fc] px-4 py-20 sm:px-6 lg:px-10">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-green-800">
+          <p className="text-sm font-black tracking-[0.22em] text-slate-800">
             Guías locales
           </p>
-          <h2 className="mt-4 text-balance text-4xl font-black leading-tight text-[#11130f] sm:text-5xl">
+          <h2 className="mt-4 text-balance text-4xl font-black leading-tight text-[#121824] sm:text-5xl">
             Exploración guiada por locales que cuidan la tierra y al visitante.
           </h2>
           <p className="mt-6 text-lg leading-8 text-gray-700">
@@ -35,7 +35,7 @@ export default function GuidesSection() {
         <div className="grid gap-4 sm:grid-cols-3">
           {values.map((item) => (
             <article key={item.title} className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-700">{item.title}</p>
+              <p className="text-xs font-black tracking-[0.18em] text-sky-700">{item.title}</p>
               <p className="mt-4 text-sm leading-7 text-gray-700">{item.text}</p>
             </article>
           ))}

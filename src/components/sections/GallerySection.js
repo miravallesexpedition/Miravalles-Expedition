@@ -59,11 +59,11 @@ export default function GallerySection({ variant = 'preview' }) {
   }, [activeIndex])
 
   return (
-    <section id={isFull ? undefined : 'gallery'} className={`bg-[#071d14] px-4 text-white sm:px-6 lg:px-10 ${isFull ? 'py-16' : 'py-14'}`}>
+    <section id={isFull ? undefined : 'gallery'} className={`bg-[#10151e] px-4 text-white sm:px-6 lg:px-10 ${isFull ? 'py-16' : 'py-14'}`}>
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 grid gap-6 lg:grid-cols-[1fr_420px] lg:items-end">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.22em] text-amber-200">
+            <p className="text-sm font-black tracking-[0.22em] text-sky-200">
               {isFull ? 'Galería completa' : 'Galería'}
             </p>
             <h2 className="mt-4 text-balance text-4xl font-black leading-tight sm:text-5xl">
@@ -79,7 +79,7 @@ export default function GallerySection({ variant = 'preview' }) {
             {!isFull && (
               <Link
                 href="/galeria"
-                className="inline-flex rounded-full bg-amber-300 px-6 py-3 font-black text-[#071d14] transition hover:bg-amber-200"
+                className="inline-flex rounded-full bg-sky-300 px-6 py-3 font-black text-[#10151e] transition hover:bg-sky-200"
               >
                 Ver galería completa
               </Link>
@@ -103,7 +103,7 @@ export default function GallerySection({ variant = 'preview' }) {
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200">
+              <p className="text-xs font-black tracking-[0.2em] text-sky-200">
                 {activeIndex + 1} / {displayImages.length}
               </p>
               <h3 className="text-lg font-black sm:text-2xl">{activeImage.caption}</h3>
@@ -211,7 +211,7 @@ function GalleryButton({ image, index, onOpen, className, sizes }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 transition group-hover:opacity-95" />
       <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
         <p className="font-black text-white">{image.caption}</p>
-        <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#071d14]">
+        <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-black tracking-[0.12em] text-[#10151e]">
           Abrir
         </span>
       </div>

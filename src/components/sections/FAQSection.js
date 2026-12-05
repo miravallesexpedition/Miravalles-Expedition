@@ -7,13 +7,13 @@ export default function FAQSection() {
   const [openFAQ, setOpenFAQ] = useState(0)
 
   return (
-    <section id="faq" className="bg-[#f8f4ea] px-4 py-20 sm:px-6 lg:px-10">
+    <section id="faq" className="bg-[#f5f8fc] px-4 py-20 sm:px-6 lg:px-10">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[420px_1fr]">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-green-800">
+          <p className="text-sm font-black tracking-[0.22em] text-slate-800">
             Preguntas frecuentes
           </p>
-          <h2 className="mt-4 text-balance text-4xl font-black leading-tight text-[#11130f]">
+          <h2 className="mt-4 text-balance text-4xl font-black leading-tight text-[#121824]">
             Preguntas que los viajeros hacen antes de reservar.
           </h2>
           <p className="mt-5 leading-8 text-gray-700">
@@ -26,10 +26,10 @@ export default function FAQSection() {
             <div key={faq.question} className="overflow-hidden rounded-[1.25rem] border border-black/5 bg-white shadow-sm">
               <button
                 onClick={() => setOpenFAQ(openFAQ === i ? null : i)}
-                className="flex w-full items-center justify-between gap-4 p-5 text-left font-black text-[#11130f] hover:bg-amber-50"
+                className="flex w-full items-center justify-between gap-4 p-5 text-left font-black text-[#121824] hover:bg-sky-50"
               >
                 <span>{faq.question}</span>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#071d14] text-white">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#10151e] text-white">
                   {openFAQ === i ? '-' : '+'}
                 </span>
               </button>

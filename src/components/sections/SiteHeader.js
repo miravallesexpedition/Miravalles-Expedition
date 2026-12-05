@@ -4,31 +4,24 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { track } from '@vercel/analytics'
-import { buildWhatsAppUrl, contact, tourImages } from '@/lib/siteConfig'
+import { buildWhatsAppUrl, tourImages } from '@/lib/siteConfig'
 
 const navItems = [
-  { label: 'Tours', href: '/#tours' },
+  { label: 'Escapadas', href: '/#escapadas' },
   { label: 'Galería', href: '/galeria' },
-  { label: 'Redes', href: '/#redes' },
-  { label: 'Pago seguro', href: '/#pago-seguro' },
-  { label: 'Guías', href: '/#guides' },
-  { label: 'Preguntas', href: '/#faq' }
+  { label: 'Preguntas', href: '/#preguntas' }
 ]
 
-export default function SiteHeader({ onReserve }) {
+export default function SiteHeader() {
   const [open, setOpen] = useState(false)
 
   const handleWhatsApp = () => {
     track('header_whatsapp_click')
-    window.open(
-      buildWhatsAppUrl('Hola, quiero reservar una experiencia con Miravalles Expedition.'),
-      '_blank',
-      'noopener,noreferrer'
-    )
+    window.open(buildWhatsAppUrl('Hola, quiero reservar una experiencia con Miravalles Expedition.'), '_blank', 'noopener,noreferrer')
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#061b13]/80 text-white backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#111824]/80 text-white backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="Inicio Miravalles Expedition">
           <Image
@@ -40,14 +33,14 @@ export default function SiteHeader({ onReserve }) {
             priority
           />
           <div className="leading-tight">
-            <p className="text-sm font-bold uppercase tracking-[0.26em]">Miravalles</p>
-            <p className="text-xs uppercase tracking-[0.42em] text-amber-200">Expedition</p>
+            <p className="text-sm font-bold tracking-tight">Miravalles</p>
+            <p className="text-xs tracking-[0.09em] text-sky-200">Expedition</p>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-semibold text-white/80 lg:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="transition hover:text-amber-200">
+            <Link key={item.href} href={item.href} className="transition hover:text-sky-200">
               {item.label}
             </Link>
           ))}
@@ -61,10 +54,10 @@ export default function SiteHeader({ onReserve }) {
             WhatsApp
           </button>
           <button
-            onClick={onReserve}
-            className="rounded-full bg-amber-300 px-5 py-2 text-sm font-bold text-[#071d14] transition hover:bg-amber-200"
+            onClick={() => { window.location.hash = 'escapadas' }}
+            className="rounded-full bg-sky-300 px-5 py-2 text-sm font-bold text-[#10151e] transition hover:bg-sky-200"
           >
-            Reservar
+            Ver escapadas
           </button>
         </div>
 
@@ -80,7 +73,7 @@ export default function SiteHeader({ onReserve }) {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-white/10 bg-[#061b13] px-4 py-4 lg:hidden">
+        <div id="mobile-menu" className="border-t border-white/10 bg-[#111824] px-4 py-4 lg:hidden">
           <div className="grid gap-3">
             {navItems.map((item) => (
               <Link
@@ -95,17 +88,17 @@ export default function SiteHeader({ onReserve }) {
             <button
               onClick={() => {
                 setOpen(false)
-                onReserve()
+                window.location.hash = 'escapadas'
               }}
-              className="rounded-lg bg-amber-300 px-4 py-3 font-bold text-[#071d14]"
+              className="rounded-lg bg-sky-300 px-4 py-3 font-bold text-[#10151e]"
             >
-              Reservar
+              Ver escapadas
             </button>
             <button
               onClick={handleWhatsApp}
               className="rounded-lg border border-white/20 px-4 py-3 font-bold text-white"
             >
-              WhatsApp {contact.phoneDisplay}
+              WhatsApp
             </button>
           </div>
         </div>

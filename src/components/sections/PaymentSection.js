@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { track } from '@vercel/analytics'
-import { business, contact } from '@/lib/siteConfig'
+import { business } from '@/lib/siteConfig'
 import { calculateBookingTotal, getTourChildQuote, getTourQuote } from '@/lib/pricing'
 import { bookingTimeSlots, formatBookingTime } from '@/lib/timeSlots'
 
@@ -16,7 +16,7 @@ export default function PaymentSection({ cart, onClose }) {
     childrenCount: 0,
     customerType: 'foreign',
     preferredTime: '07:00',
-    paymentPreference: 'Coordinar por WhatsApp',
+    paymentPreference: 'Coordinar por correo',
     specialRequests: ''
   })
   const [status, setStatus] = useState({ type: 'idle', message: '', links: null })
@@ -136,9 +136,8 @@ export default function PaymentSection({ cart, onClose }) {
       })
       setStatus({
         type: 'success',
-        message: firstResponse.message || `Solicitud creada. Te contactaremos al ${contact.phoneDisplay}.`,
+        message: firstResponse.message || `Solicitud creada. Te contactaremos por correo.`,
         links: {
-          whatsappUrl: firstResponse.whatsappUrl,
           mailtoUrl: firstResponse.mailtoUrl,
           confirmationUrl: firstResponse.confirmationUrl
         }
@@ -147,10 +146,6 @@ export default function PaymentSection({ cart, onClose }) {
       track('booking_submit_error', { message: error.message })
       setStatus({ type: 'error', message: error.message, links: null })
     }
-  }
-
-  const handleWhatsAppClick = () => {
-    track('booking_whatsapp_click', { total: quoteSummary.total || 0, currency: quoteSummary.currency })
   }
 
   const handleEmailClick = () => {
@@ -170,7 +165,7 @@ export default function PaymentSection({ cart, onClose }) {
             <div>
               <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200">Solicitud segura</p>
               <h3 id="booking-dialog-title" className="mt-2 text-2xl font-black">Completá tu solicitud de reserva</h3>
-              <p className="mt-2 text-sm text-white/70">La disponibilidad se confirma personalmente por WhatsApp o correo.</p>
+              <p className="mt-2 text-sm text-white/70">La disponibilidad se confirma personalmente por correo.</p>
             </div>
             <button onClick={onClose} className="rounded-full bg-white/10 px-4 py-2 font-black hover:bg-white/20" aria-label="Cerrar">
               Cerrar
@@ -194,7 +189,7 @@ export default function PaymentSection({ cart, onClose }) {
                 <input type="email" name="email" value={formData.email} onChange={handleChange} required className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3" />
               </Field>
               <Field label="Teléfono">
-                <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder={contact.phoneDisplay} className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3" />
+                <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="8888 0000" className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3" />
               </Field>
             </div>
 
@@ -259,7 +254,7 @@ export default function PaymentSection({ cart, onClose }) {
                 </select>
                 {availability.type === 'ready' && (
                   <p className="mt-2 text-xs leading-5 text-gray-600">
-                    Cupo estándar: {availability.capacityPerSlot} personas por horario. Grupos grandes se revisan por WhatsApp antes del pago.
+                    Cupo estándar: {availability.capacityPerSlot} personas por horario. Grupos grandes se revisan por correo antes del pago.
                   </p>
                 )}
               </Field>
@@ -270,7 +265,7 @@ export default function PaymentSection({ cart, onClose }) {
                   onChange={handleChange}
                   className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3"
                 >
-                  <option>Coordinar por WhatsApp</option>
+                  <option>Coordinar por correo</option>
                   <option>Depósito</option>
                   <option>Efectivo</option>
                   <option>PayPal</option>
@@ -313,15 +308,6 @@ export default function PaymentSection({ cart, onClose }) {
                         Confirmar y continuar al pago
                       </a>
                     )}
-                    <a
-                      href={status.links.whatsappUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={handleWhatsAppClick}
-                      className="rounded-full bg-green-700 px-4 py-2 font-black text-white"
-                    >
-                      Enviar por WhatsApp
-                    </a>
                     <a
                       href={status.links.mailtoUrl}
                       onClick={handleEmailClick}
